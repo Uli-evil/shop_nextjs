@@ -11,10 +11,10 @@ export async function submitOrder(data: unknown) {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({...order})
+        body: JSON.stringify({ ...order })
     })
     const json = await req.json()
-    if(!req.ok) {
+    if (!req.ok) {
         const errors = ErrorResponseSchema.parse(json)
         return {
             errors: errors.message.map(issue => issue),
@@ -22,7 +22,7 @@ export async function submitOrder(data: unknown) {
         }
     }
     const success = SuccessResponseSchema.parse(json)
-    revalidateTag('products-by-category')
+    revalidatePath('/', 'layout')
     // revalidatePath('/(store)/[categoryId]', 'page')
 
     return {
